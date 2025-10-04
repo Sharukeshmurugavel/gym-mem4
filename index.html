@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymFit - Membership & Fitness Plans</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">GymFit</h1>
+      <ul>
+        <li><a href="#" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" onclick="showSection('memberships')">Memberships</a></li>
+        <li><a href="#" onclick="showSection('payment')">Payment</a></li>
+        <li><a href="#" onclick="showSection('fitnessPlan')">Fitness Plan</a></li>
+        <li><a href="#" onclick="showSection('myPlan')">My Plan</a></li>
+        <li><a href="#" id="loginBtn" onclick="openLoginModal()">Login</a></li>
+        <li><a href="#" id="logoutBtn" style="display:none;" onclick="logout()">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="section active">
+    <div class="welcome-box">
+      <h2>Welcome to GymFit</h2>
+      <p>Your fitness journey starts here. Choose your plan, track workouts, and follow diet plans!</p>
+    </div>
+  </section>
+
+  <!-- Memberships -->
+  <section id="memberships" class="section">
+    <h2>Membership Packages</h2>
+    <input type="text" id="searchInput" placeholder="Search memberships...">
+    <div class="membership-list" id="membershipList"></div>
+  </section>
+
+  <!-- Payment -->
+  <section id="payment" class="section">
+    <h2>Complete Your Payment</h2>
+    <p id="selectedPlan">No plan selected yet.</p>
+    <div class="form-box">
+      <input type="text" id="cardName" placeholder="Cardholder Name">
+      <input type="text" id="cardNumber" placeholder="Card Number">
+      <input type="text" id="expiryDate" placeholder="Expiry Date (MM/YY)">
+      <input type="text" id="cvv" placeholder="CVV">
+      <button onclick="payNow()">Pay Now</button>
+    </div>
+  </section>
+
+  <!-- Applied Membership -->
+  <section id="appliedSection" class="section" style="display:none;">
+    <h2>Your Selected Membership</h2>
+    <p id="appliedMembership">You have not applied for any membership yet.</p>
+  </section>
+
+  <!-- Fitness Plan -->
+  <section id="fitnessPlan" class="section">
+    <h2>Get Your Personalized Fitness Plan</h2>
+    <div class="form-box">
+      <input type="number" id="ageInput" placeholder="Enter Age">
+      <input type="number" id="weightInput" placeholder="Enter Weight (kg)">
+      <input type="number" id="heightInput" placeholder="Enter Height (cm)">
+      <select id="goalInputPlan">
+        <option value="">Select Goal</option>
+        <option value="weightloss">Weight Loss</option>
+        <option value="musclegain">Muscle Gain</option>
+        <option value="endurance">Endurance</option>
+      </select>
+      <button onclick="generatePlan()">Generate Plan</button>
+    </div>
+    <div id="planResult" class="plan-result"></div>
+  </section>
+
+  <!-- My Plan -->
+  <section id="myPlan" class="section">
+    <h2>My Saved Fitness Plan</h2>
+    <div id="savedPlan" class="plan-result">
+      <p>No saved plan yet. Generate one in Fitness Plan tab.</p>
+    </div>
+  </section>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeLoginModal()">&times;</span>
+      <h2 id="modalTitle">Login</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button id="authBtn" onclick="login()">Login</button>
+      <p id="toggleAuth">Don't have an account? <a href="#" onclick="switchToRegister()">Register here</a></p>
+      <p id="loginError" style="color:red; display:none;">Invalid login. Please try again.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
